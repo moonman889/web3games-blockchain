@@ -49,6 +49,10 @@ fn setup<T: Config>() -> DispatchResult {
 }
 
 benchmarks! {
+	set_admin {
+		let alice: T::AccountId = account("alice", 0, 0);
+	}: _(RawOrigin::Root,alice)
+
 	create_pool {
 		let alice: T::AccountId = account("alice", 0, 0);
 		let bob: T::AccountId = account("bob", 0, 0);
